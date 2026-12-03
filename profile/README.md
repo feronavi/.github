@@ -2,16 +2,18 @@
 
 # Feronavi
 
-### 让团队与 Agent，一起推进项目。
+### 把目标交给 Agent，把决定留给团队。
 
-开源、自托管的项目协作平台，连接需求、知识与交付。多人一起写文档，项目知识随问随用，Agent 直接参与业务执行。
+**Code Mode 驱动的开源项目协作平台。** 让 Agent 用代码串联项目查询、数据汇总与变更计划，让团队在同一个空间完成协作、确认与交付。
 
+[![Code Mode](https://img.shields.io/badge/Code_Mode-v1-4f6bed)](https://github.com/JasperPengC/feronavi#code-mode)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](https://github.com/JasperPengC/feronavi/blob/main/LICENSE)
 [![Container](https://img.shields.io/badge/GHCR-0.4.0-2496ED?logo=docker&logoColor=white)](https://github.com/orgs/feronavi/packages/container/package/feronavi-app)
 [![MCP](https://img.shields.io/badge/MCP-Server-5B6EE1)](https://github.com/JasperPengC/feronavi/tree/main/packages/feronavi-mcp)
 [![RAG](https://img.shields.io/badge/RAG-Built--in-168B78)](https://github.com/JasperPengC/feronavi#rag)
 [![CRDT](https://img.shields.io/badge/CRDT-Real--time%20docs-805AD5)](https://github.com/JasperPengC/feronavi#collaboration)
 
+[了解 Code Mode](https://github.com/JasperPengC/feronavi#code-mode) ·
 [快速开始](https://github.com/JasperPengC/feronavi#get-started) ·
 [MCP 接入](https://github.com/JasperPengC/feronavi/tree/main/packages/feronavi-mcp) ·
 [使用文档](https://feronavi.com/zh/docs/overview/) ·
@@ -19,6 +21,24 @@
 [正式版本](https://github.com/JasperPengC/feronavi/releases)
 
 </div>
+
+## 数百项业务能力，3 个 Code Mode 入口
+
+从任务、迭代到文档、测试与发布，按当前权限发现并组合 Code Mode 支持的业务能力。
+
+> 检查当前迭代的未完成工作，按负责人汇总并找出逾期项。先给我处理方案；确认后更新指派与状态，最后核对结果。
+
+通过 Code Mode，Agent 可以把这个目标组织为代码与待确认的变更计划：
+
+| 入口 | 能力 |
+| --- | --- |
+| **`code.search`** | 按任务发现当前有权访问的业务能力与准确契约 |
+| **`code.execute`** | 在沙箱中组织查询、筛选和聚合，返回所需结果并准备完整变更计划 |
+| **`code.commit`** | 用户确认后提交固定步骤，复核权限并保留执行回执 |
+
+**中间数据在服务端处理，修改前看完整计划，执行后有据可查。** 外部 MCP 和 stdio 默认 Code Mode，内置 RAG 默认 Tools；实际 Token 用量与耗时取决于模型和任务。
+
+[查看 Code Mode 机制与示例 →](https://github.com/JasperPengC/feronavi/blob/main/CODE_MODE.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JasperPengC/feronavi/main/docs/screenshots/01-workbench-dark.png" />
@@ -29,8 +49,9 @@
 ## 一个工作空间，连接团队与 Agent
 
 - **项目交付：**在一个自托管平台内管理需求、工作项、迭代、发布和项目知识。
+- **Code Mode：**按需发现能力、代码组合执行、完整计划确认，让 Agent 带着真实项目上下文推进工作。
 - **内置 RAG：**支持跨项目检索，也支持限定项目范围对话，回答带有来源引用。
-- **AI 调用统计：**按模型、来源、状态和时间查看调用记录与 Token 用量，历史记录保留调用时的模型快照。
+- **AI 调用统计：**按模型、来源、状态和时间查看平台发起的模型调用与 Token 用量，历史记录保留调用时的模型快照。
 - **完整 MCP Server：**兼容的 Agent 可以发现工具、读取项目上下文、执行权限校验后的操作，并复读核验结果。
 - **CRDT 协同文档：**多人实时编辑，自动合并并在短暂断线后恢复本地变更。
 - **开放接口：**通过版本化 OpenAPI 接口和 MCP 客户端接入现有自动化体系。
@@ -68,4 +89,5 @@ docker compose up -d --wait
 使用 GHCR 预构建镜像和 Docker Compose 开箱部署，无需安装 Node.js 或本地编译工具链。
 
 [查看产品 README 与部署说明](https://github.com/JasperPengC/feronavi#top) ·
+[了解 Code Mode](https://github.com/JasperPengC/feronavi#code-mode) ·
 [MCP 接入指南](https://github.com/JasperPengC/feronavi/tree/main/packages/feronavi-mcp)
